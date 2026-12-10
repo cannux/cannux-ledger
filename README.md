@@ -31,11 +31,11 @@ Planned for Phase 5. Written in Python.
 
 ## Contributing
 
-Contributions are welcome. Please read the [contributing guide](https://github.com/cannux/cannux/blob/main/CONTRIBUTING.md) and the [security policy](https://github.com/cannux/cannux/security/policy) in the main repository. All commits must be signed.
+Contributions are welcome. Please read the [contributing guide](https://github.com/cannux/.github/blob/main/CONTRIBUTING.md) and the [security policy](https://github.com/cannux/.github/blob/main/SECURITY.md) and follow the [code of conduct](https://github.com/cannux/.github/blob/main/CODE_OF_CONDUCT.md). All commits must be signed.
 
 ## Licence
 
-[GNU General Public License v3.0](LICENSE)
+[GNU General Public License v3.0](LICENCE)
 
 ---
 
@@ -64,11 +64,11 @@ Prévu à la phase 5. Écrit en Python.
 
 #### Contribuer
 
-Les contributions sont les bienvenues. Veuillez lire le [guide de contribution](https://github.com/cannux/cannux/blob/main/CONTRIBUTING.md) et la [politique de sécurité](https://github.com/cannux/cannux/security/policy) du dépôt principal. Toutes les validations (commits) doivent être signées.
+Les contributions sont les bienvenues. Veuillez lire le [guide de contribution](https://github.com/cannux/.github/blob/main/CONTRIBUTING.md) et la [politique de sécurité](https://github.com/cannux/.github/blob/main/SECURITY.md) et respecter le [code de conduite](https://github.com/cannux/.github/blob/main/CODE_OF_CONDUCT.md). Toutes les validations (commits) doivent être signées.
 
 #### Licence
 
-[Licence publique générale GNU v3.0](LICENSE)
+[Licence publique générale GNU v3.0](LICENCE)
 
 </details>
 
