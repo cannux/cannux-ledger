@@ -1,0 +1,6 @@
+# Code owners: GitHub asks these people to review any pull request that changes matching files.
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# Governance: https://github.com/cannux/.github/blob/main/GOVERNANCE.md
+
+# Everything in this repository
+*                       @cannux/maintainers
