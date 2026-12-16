@@ -1,0 +1,22 @@
+# Runs the cannux-ledger test suite, which signs and verifies real entries with throwaway SSH keys.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Show tool versions
+        run: |
+          python3 --version
+          ssh -V
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -t . -v

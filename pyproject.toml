@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cannux-ledger"
+version = "0.1.0"
+description = "Hash source packages, sign and verify Cannux audit ledger entries, and report review status"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+cannux-ledger = "cannux_ledger.cli:main"
+
+[tool.setuptools]
+packages = ["cannux_ledger"]

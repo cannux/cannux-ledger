@@ -1,0 +1,15 @@
+# Dependabot keeps the GitHub Actions used by this repository up to date.
+# Actions are pinned to full commit SHAs (org policy), so they never update by themselves:
+# Dependabot opens a pull request with the new SHA and version comment when a release comes out.
+# Its commits are signed by GitHub, so its pull requests can be merged normally after review.
+# Reviewers come from CODEOWNERS (@cannux/maintainers); Dependabot adds its own labels.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "America/Toronto"
+    commit-message:
+      prefix: "ci"
