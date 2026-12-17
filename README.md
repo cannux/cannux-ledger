@@ -13,7 +13,7 @@
   <a href="https://cannux.ca/fr/">Français</a>
 </p>
 
-> **Status: version 0.1, early.** Hashing, signing, verification and status reporting work, following [SPEC.md 0.1](https://github.com/cannux/cannux-audit/blob/main/SPEC.md). Delta diffs and the scanners are still to come.
+> **Status: version 0.2, early.** Hashing, signing, verification, status reporting, delta reviews, scanners and release-versus-upstream comparison work, following [SPEC.md 0.1](https://github.com/cannux/cannux-audit/blob/main/SPEC.md).
 
 ## What it is
 
@@ -41,6 +41,9 @@ Run the commands from a checkout of [`cannux-audit`](https://github.com/cannux/c
 | `cannux-ledger new ...` | Hash one file, write a ledger entry for your review and sign it with your SSH key |
 | `cannux-ledger verify` | Check every entry against SPEC.md and verify its signature (used by CI) |
 | `cannux-ledger status --tree <tree> --package <name>` | Review status of a package: fail, concern, reviewed, scanned or unreviewed |
+| `cannux-ledger delta --base-tree <old> --tree <new> --package <name>` | What changed since a reviewed version: which files keep their review, which need a delta review, which need a full one. `--diff` shows the changes |
+| `cannux-ledger scan <tree>` | Flags URLs (grouped by host), IP addresses, binary files (executables and compressed data first) and long random-looking strings |
+| `cannux-ledger compare <release> <upstream>` | Compares an unpacked release tarball with the upstream repository at the same tag, and lists files that exist or differ only in the release |
 
 Example: record a full review of one file.
 
@@ -51,6 +54,22 @@ cannux-ledger new --tree hello-2.10 --package hello --version 2.10-3 \
 ```
 
 This writes `ledger/hello/2.10-3/<sha256>-yourname.entry`, signed with your key, and checks it against `reviewers/allowed_signers`. Commit it with a signed commit and open a pull request, as the [reviewer guide](https://github.com/cannux/cannux-audit/blob/main/REVIEWER-GUIDE.md) explains. To use a key held in your SSH agent or on a hardware token, pass the `.pub` file to `--key`.
+
+### Reviewing a new version
+
+When a new version of a reviewed package arrives, `delta` keeps the work small:
+
+```sh
+cannux-ledger delta --base-tree hello-2.10 --tree hello-2.12 --package hello --diff
+```
+
+Unchanged files keep their review. For each changed file whose earlier version was reviewed, it prints the diff and the `base-sha256` to use. Record the review with `new --scope delta --base-tree hello-2.10`, which fills in `base-sha256` for you.
+
+### Scanners and release checks
+
+`scan` and `compare` point reviewers at what deserves a closer look. Their findings are leads, not verdicts: most URLs are documentation links, and most binary files are images or test data. Use `--min-severity notice` to hide routine findings, and `--json` for other tools.
+
+`compare` covers the way the 2024 xz backdoor was hidden: in a build file (`m4/build-to-host.m4`) that existed only in the release tarball, not in the public repository, together with binary "test" files. Files that exist only in the release, or differ from upstream, should be reviewed first.
 
 Run the tests with `python -m unittest discover -s tests -t .`. They create throwaway SSH keys and sign real entries.
 
@@ -71,7 +90,7 @@ Contributions are welcome. Please read the [contributing guide](https://github.c
 
 **cannux-ledger** : Outil qui calcule l'empreinte des paquets sources, suit l'état des examens dans le registre d'audit et signale les changements.
 
-> **État : version 0.1, débuts.** Le calcul des empreintes, la signature, la vérification et l'état des examens fonctionnent, selon [SPEC.md 0.1](https://github.com/cannux/cannux-audit/blob/main/SPEC.md). L'affichage des différences et les outils d'analyse restent à venir.
+> **État : version 0.2, débuts.** Le calcul des empreintes, la signature, la vérification, l'état des examens, les examens différentiels, les outils d'analyse et la comparaison entre une version publiée et le dépôt en amont fonctionnent, selon [SPEC.md 0.1](https://github.com/cannux/cannux-audit/blob/main/SPEC.md).
 
 #### Description
 
@@ -99,8 +118,17 @@ Lancez les commandes depuis une copie de [`cannux-audit`](https://github.com/can
 | `cannux-ledger new ...` | Calcule l'empreinte d'un fichier, rédige l'entrée du registre pour votre examen et la signe avec votre clé SSH |
 | `cannux-ledger verify` | Vérifie chaque entrée selon SPEC.md, ainsi que sa signature (utilisé par l'intégration continue) |
 | `cannux-ledger status --tree <arbre> --package <nom>` | État des examens d'un paquet : échec, préoccupation, examiné, analysé ou non examiné |
+| `cannux-ledger delta --base-tree <ancien> --tree <nouveau> --package <nom>` | Ce qui a changé depuis une version examinée : quels fichiers conservent leur examen, lesquels exigent un examen différentiel, lesquels un examen complet. `--diff` affiche les changements |
+| `cannux-ledger scan <arbre>` | Signale les URL (regroupées par hôte), les adresses IP, les fichiers binaires (exécutables et données compressées en premier) et les longues chaînes d'apparence aléatoire |
+| `cannux-ledger compare <publiée> <amont>` | Compare une archive publiée décompressée avec le dépôt en amont à la même étiquette, et énumère les fichiers présents ou différents seulement dans la version publiée |
 
-Pour utiliser une clé conservée dans votre agent SSH ou sur un jeton matériel, passez le fichier `.pub` à `--key`. Lancez les tests avec `python -m unittest discover -s tests -t .`.
+Pour utiliser une clé conservée dans votre agent SSH ou sur un jeton matériel, passez le fichier `.pub` à `--key`.
+
+Pour une nouvelle version d'un paquet déjà examiné, `delta` limite le travail : les fichiers inchangés conservent leur examen, et pour chaque fichier modifié dont la version précédente a été examinée, la commande affiche les différences et la valeur `base-sha256` à utiliser. Consignez l'examen avec `new --scope delta --base-tree <ancien>`, qui remplit `base-sha256` pour vous.
+
+Les constatations de `scan` et de `compare` sont des pistes, pas des verdicts. `compare` vise la façon dont la porte dérobée de xz a été cachée en 2024 : dans un fichier de compilation (`m4/build-to-host.m4`) présent seulement dans l'archive publiée, et non dans le dépôt public, ainsi que dans des fichiers binaires de « test ». Les fichiers présents seulement dans la version publiée, ou différents de ceux en amont, devraient être examinés en premier.
+
+Lancez les tests avec `python -m unittest discover -s tests -t .`.
 
 #### Contribuer
 

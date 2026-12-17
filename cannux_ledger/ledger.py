@@ -91,12 +91,13 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def hash_tree(tree: Path) -> dict[str, str]:
+def hash_tree(tree: Path, skip: tuple[str, ...] = (".pc",)) -> dict[str, str]:
     """SHA-256 of every regular file in an unpacked source tree, keyed by SPEC.md 'path'.
-    Symbolic links are not followed and are skipped. The .pc directory left by quilt is skipped."""
+    Symbolic links are not followed and are skipped. Top-level directories named in skip are
+    skipped too: by default .pc, which quilt leaves behind."""
     out = {}
     for dirpath, dirnames, filenames in os.walk(tree, followlinks=False):
-        dirnames[:] = sorted(d for d in dirnames if not (Path(dirpath) == tree and d == ".pc"))
+        dirnames[:] = sorted(d for d in dirnames if not (Path(dirpath) == tree and d in skip))
         for name in sorted(filenames):
             p = Path(dirpath) / name
             if p.is_symlink() or not p.is_file():
