@@ -1,0 +1,23 @@
+# Line endings: every text file is kept with Unix (LF) line endings, in the repository and in
+# working copies, including on Windows. Scripts with Windows (CRLF) line endings don't run on
+# Linux, and Debian's tools expect LF.
+* text=auto eol=lf
+
+# Never treat these as text.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.pdf   binary
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+*.deb   binary
+*.iso   binary
+*.gz    binary
+*.xz    binary
+*.zst   binary
+*.zip   binary
